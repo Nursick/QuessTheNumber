@@ -1,20 +1,29 @@
 import random
 
-quess_number = random.randint(1, 100)
-print("Quess number from 1 to 100")
+guess_number = random.randint(1, 100)
+attempts = 0
+
+print("Guess the number from 1 to 100")
 
 while True:
-    quess = int(input("Enter your number:"))
+    try:
+        guess = int(input("Enter your number: "))
+        attempts += 1
 
-    if quess > quess_number:
-        print("Too much. Try again!")
+        if guess < 1 or guess > 100:
+            print("Please enter a number from 1 to 100")
+            continue
 
-    elif quess < quess_number:
-        print("Too little. Try again!")
+        if guess > guess_number:
+            print("Too high. Try again!")
 
-    elif quess == quess_number:
-        print(" Congratulations! You quessed it!")
-        break
+        elif guess < guess_number:
+            print("Too low. Try again!")
 
-    else:
-        print("Error")
+        else:
+            print(f"Congratulations! You guessed it in {attempts} attempts!")
+            break
+
+    except ValueError:
+        print("Please enter a valid number")
+
